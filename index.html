@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!-- saved from url=(0052)file:///C:/Users/Samwal/Downloads/color-changer.html -->
+<html lang="ar" dir="rtl"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تغيير اللون</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: #3A86FF;
+      transition: background-color 0.5s ease;
+      font-family: sans-serif;
+    }
+
+    #color-name {
+      font-size: 2rem;
+      color: white;
+      margin-bottom: 2rem;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    button {
+      padding: 16px 40px;
+      font-size: 1.1rem;
+      border: 3px solid white;
+      background: transparent;
+      color: white;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: background 0.3s, color 0.3s, transform 0.1s;
+    }
+
+    button:hover {
+      background: white;
+      color: #333;
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="color-name">أزرق</div>
+  <button onclick="changeColor()">غيّر اللون</button>
+
+  <script>
+    const colors = [
+      { bg: '#3A86FF', name: 'أزرق' },
+      { bg: '#FF6B6B', name: 'أحمر' },
+      { bg: '#2EC4B6', name: 'أخضر مزرق' },
+    ];
+
+    let current = 0;
+
+    function changeColor() {
+      current = (current + 1) % colors.length;
+      document.body.style.backgroundColor = colors[current].bg;
+      document.getElementById('color-name').textContent = colors[current].name;
+    }
+  </script>
+
+
+
+</body></html>
